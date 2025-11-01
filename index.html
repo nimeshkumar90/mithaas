@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithaas Cloud Bakery - Where Tradition Meets Taste</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="22" r="12" fill="#658C58"/>
+                    <path d="M20 8 L16 14 L12 16 L20 18 L28 16 L24 14 Z" fill="#31694E"/>
+                    <path d="M15 22 Q20 26 25 22" stroke="#F0E491" stroke-width="2" fill="none"/>
+                </svg>
+                <span class="logo-text">Mithaas</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Where Tradition Meets Taste</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Experience Indian Sweet Fusion Bakery Delivered Fresh</p>
+            <p class="hero-text animate-fade-in-delay-2">Order now from our cloud kitchen and taste innovation in every bite</p>
+            <a href="menu.html" class="btn btn-primary animate-fade-in-delay-3">Order Now</a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556910110-a5a63dfd393c?w=800&h=600&fit=crop" alt="Chef preparing desserts" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title">A Modern Take on Mithai</h2>
+                    <p class="about-text">Mithaas Cloud Bakery brings the nostalgia of Indian sweets with the freshness of modern bakery — all delivered from our state-of-the-art cloud kitchen.</p>
+                    <p class="about-text">We blend time-honored recipes with contemporary baking techniques to create unique fusion desserts that celebrate India's rich sweet tradition while embracing modern culinary innovation.</p>
+                    <button class="btn btn-secondary">Know More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Items Section -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title text-center">Our Signature Delights</h2>
+            <p class="section-subtitle text-center">Handcrafted fusion sweets that tell a story</p>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="carouselPrev">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                
+                <div class="carousel" id="carousel">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=600&fit=crop" alt="Rasmalai Cheesecake" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Rasmalai Cheesecake</h3>
+                            <p class="product-description">Creamy cheesecake infused with cardamom and saffron</p>
+                            <div class="product-footer">
+                                <span class="product-price">₹249</span>
+                                <button class="btn-add-cart" onclick="addToCart('Rasmalai Cheesecake', 249)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&h=600&fit=crop" alt="Kesar Pistachio Cupcake" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Kesar Pistachio Cupcake</h3>
+                            <p class="product-description">Light sponge with saffron cream and crushed pistachios</p>
+                            <div class="product-footer">
+                                <span class="product-price">₹179</span>
+                                <button class="btn-add-cart" onclick="addToCart('Kesar Pistachio Cupcake', 179)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&h=600&fit=crop" alt="Chocolate Jalebi Tart" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Chocolate Jalebi Tart</h3>
+                            <p class="product-description">Crispy tart shell filled with chocolate ganache and jalebi</p>
+                            <div class="product-footer">
+                                <span class="product-price">₹219</span>
+                                <button class="btn-add-cart" onclick="addToCart('Chocolate Jalebi Tart', 219)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&h=600&fit=crop" alt="Gulab Jamun Brownie" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Gulab Jamun Brownie</h3>
+                            <p class="product-description">Fudgy brownie topped with mini gulab jamuns</p>
+                            <div class="product-footer">
+                                <span class="product-price">₹199</span>
+                                <button class="btn-add-cart" onclick="addToCart('Gulab Jamun Brownie', 199)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next" id="carouselNext">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title text-center">What Our Customers Say</h2>
+            <p class="section-subtitle text-center">Loved by sweet enthusiasts across the city</p>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <span>P</span>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Priya Sharma</h4>
+                            <div class="star-rating">
+                                <span>⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The Rasmalai Cheesecake is absolutely divine! Perfect blend of traditional and modern flavors. Highly recommend!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <span>R</span>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Rahul Mehta</h4>
+                            <div class="star-rating">
+                                <span>⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Best fusion desserts in town! The Gulab Jamun Brownie is my favorite. Always fresh and delivered on time."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">
+                            <span>A</span>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4 class="reviewer-name">Ananya Patel</h4>
+                            <div class="star-rating">
+                                <span>⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Mithaas brings back childhood memories with a modern twist. The quality is exceptional and the taste is unforgettable!"</p>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 40px;">
+                <button class="btn btn-outline">See All Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">Mithaas Cloud Bakery</h3>
+                    <p class="footer-text">Bringing the nostalgia of Indian sweets with the freshness of modern bakery, delivered fresh to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="cart.html">My Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="footer-info">
+                        <li>📞 +91 98765 43210</li>
+                        <li>✉️ hello@mithaas.com</li>
+                        <li>📍 Mumbai, Maharashtra</li>
+                        <li>🕒 9 AM - 9 PM (Everyday)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p class="footer-text">Subscribe to get special offers and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mithaas Cloud Bakery. All rights reserved. | Designed with ❤️ for sweet lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

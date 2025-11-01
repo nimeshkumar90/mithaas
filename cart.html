@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Mithaas Cloud Bakery</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="22" r="12" fill="#658C58"/>
+                    <path d="M20 8 L16 14 L12 16 L20 18 L28 16 L24 14 Z" fill="#31694E"/>
+                    <path d="M15 22 Q20 26 25 22" stroke="#F0E491" stroke-width="2" fill="none"/>
+                </svg>
+                <span class="logo-text">Mithaas</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-icon active">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Header -->
+    <section class="cart-header">
+        <div class="container">
+            <h1 class="page-title">Your Cart</h1>
+            <p class="page-subtitle">Review your selected items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout" id="cartLayout">
+                <!-- Cart Items -->
+                <div class="cart-items" id="cartItems">
+                    <div class="cart-table">
+                        <div class="cart-table-header">
+                            <div class="cart-th cart-th-item">Item</div>
+                            <div class="cart-th cart-th-price">Price</div>
+                            <div class="cart-th cart-th-quantity">Quantity</div>
+                            <div class="cart-th cart-th-subtotal">Subtotal</div>
+                            <div class="cart-th cart-th-remove"></div>
+                        </div>
+                        <div class="cart-table-body" id="cartTableBody">
+                            <!-- Cart items will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="cart-summary">
+                    <h3 class="cart-summary-title">Order Summary</h3>
+                    <div class="cart-summary-content">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value" id="subtotalValue">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Delivery Fee</span>
+                            <span class="summary-value" id="deliveryFee">₹50</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Taxes (5%)</span>
+                            <span class="summary-value" id="taxValue">₹0</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row summary-total">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value" id="totalValue">₹0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-checkout" id="checkoutBtn" onclick="proceedToCheckout()">
+                        Proceed to Checkout
+                    </button>
+                    <button class="btn btn-outline" onclick="window.location.href='menu.html'" style="margin-top: 12px;">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div class="empty-cart" id="emptyCart" style="display: none;">
+                <div class="empty-cart-content">
+                    <div class="empty-cart-icon">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                            <rect x="30" y="40" width="60" height="50" rx="4" fill="#BBC863" opacity="0.2"/>
+                            <path d="M40 40 L50 30 L70 30 L80 40" stroke="#658C58" stroke-width="3" fill="none"/>
+                            <circle cx="60" cy="65" r="15" fill="#F0E491" opacity="0.5"/>
+                            <path d="M55 65 L58 68 L65 61" stroke="#31694E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="empty-cart-title">Your cart is empty!</h2>
+                    <p class="empty-cart-text">Start your sweet journey now and add some delicious treats to your cart.</p>
+                    <a href="menu.html" class="btn btn-primary">Go to Menu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- You May Also Like Section -->
+    <section class="suggested-items" id="suggestedItems">
+        <div class="container">
+            <h2 class="section-title text-center">You May Also Like</h2>
+            <div class="suggested-grid">
+                <div class="product-card-small">
+                    <div class="product-small-image">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&h=120&fit=crop" alt="Rasmalai Cheesecake" class="product-img">
+                    </div>
+                    <div class="product-small-info">
+                        <h4 class="product-small-name">Rasmalai Cheesecake</h4>
+                        <span class="product-small-price">₹249</span>
+                    </div>
+                    <button class="btn-add-small" onclick="addToCart('Rasmalai Cheesecake', 249)">Add</button>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-small-image">
+                        <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=120&h=120&fit=crop" alt="Kesar Pistachio Cupcake" class="product-img">
+                    </div>
+                    <div class="product-small-info">
+                        <h4 class="product-small-name">Kesar Pistachio Cupcake</h4>
+                        <span class="product-small-price">₹179</span>
+                    </div>
+                    <button class="btn-add-small" onclick="addToCart('Kesar Pistachio Cupcake', 179)">Add</button>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-small-image">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=120&h=120&fit=crop" alt="Chocolate Jalebi Tart" class="product-img">
+                    </div>
+                    <div class="product-small-info">
+                        <h4 class="product-small-name">Chocolate Jalebi Tart</h4>
+                        <span class="product-small-price">₹219</span>
+                    </div>
+                    <button class="btn-add-small" onclick="addToCart('Chocolate Jalebi Tart', 219)">Add</button>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-small-image">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=120&h=120&fit=crop" alt="Pista Cookies" class="product-img">
+                    </div>
+                    <div class="product-small-info">
+                        <h4 class="product-small-name">Pista Cookies</h4>
+                        <span class="product-small-price">₹149</span>
+                    </div>
+                    <button class="btn-add-small" onclick="addToCart('Pista Cookies', 149)">Add</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">Mithaas Cloud Bakery</h3>
+                    <p class="footer-text">Bringing the nostalgia of Indian sweets with the freshness of modern bakery, delivered fresh to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="cart.html">My Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="footer-info">
+                        <li>📞 +91 98765 43210</li>
+                        <li>✉️ hello@mithaas.com</li>
+                        <li>📍 Mumbai, Maharashtra</li>
+                        <li>🕒 9 AM - 9 PM (Everyday)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p class="footer-text">Subscribe to get special offers and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mithaas Cloud Bakery. All rights reserved. | Designed with ❤️ for sweet lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
